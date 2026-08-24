@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login - HostelIQ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="login-page">
+
+        <div class="login-box">
+
+            <h1>HostelIQ</h1>
+
+            <p class="login-subtitle">Student Login</p>
+
+            <form onsubmit="loginStudent(event)">
+
+                <label for="student-id">Student ID</label>
+
+                <input
+                    type="text"
+                    id="student-id"
+                    placeholder="Enter your student ID"
+                    required
+                >
+
+                <label for="student-password">Password</label>
+
+                <input
+                    type="password"
+                    id="student-password"
+                    placeholder="Enter your password"
+                    required
+                >
+
+                <button type="submit">Login</button>
+
+            </form>
+
+            <p class="back-home">
+                <a href="index.html">← Back to HostelIQ</a>
+            </p>
+
+        </div>
+
+    </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>

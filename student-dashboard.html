@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - HostelIQ</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">HostelIQ</div>
+
+        <div class="student-header">
+            <span>Student</span>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+    </header>
+
+    <main class="dashboard">
+
+        <div class="dashboard-heading">
+            <div>
+                <p class="tagline">STUDENT DASHBOARD</p>
+                <h1>Welcome to HostelIQ 👋</h1>
+                <p class="dashboard-description">
+                    Report hostel issues and track your complaints.
+                </p>
+            </div>
+
+            <button onclick="showComplaintForm()">
+                + New Complaint
+            </button>
+        </div>
+
+
+        <section class="dashboard-stats">
+
+            <div class="dashboard-stat">
+                <p>Total Complaints</p>
+                <h2 id="total-count">0</h2>
+            </div>
+
+            <div class="dashboard-stat">
+                <p>Pending</p>
+                <h2 id="pending-count">0</h2>
+            </div>
+
+            <div class="dashboard-stat">
+                <p>In Progress</p>
+                <h2 id="progress-count">0</h2>
+            </div>
+
+            <div class="dashboard-stat">
+                <p>Resolved</p>
+                <h2 id="resolved-count">0</h2>
+            </div>
+
+        </section>
+
+
+        <section id="complaint-form" class="complaint-form-section hidden">
+
+            <div class="form-card">
+
+                <div class="form-heading">
+                    <h2>Submit a Complaint</h2>
+
+                    <button
+                        class="close-btn"
+                        onclick="hideComplaintForm()">
+                        ×
+                    </button>
+                </div>
+
+                <form onsubmit="submitComplaint(event)">
+
+                    <label for="category">Complaint Category</label>
+
+                    <select id="category" required>
+
+                        <option value="">Select category</option>
+                        <option value="Maintenance">Maintenance</option>
+                        <option value="Electrical">Electrical</option>
+                        <option value="Plumbing">Plumbing</option>
+                        <option value="Cleaning">Cleaning</option>
+                        <option value="Internet">Internet</option>
+                        <option value="Other">Other</option>
+
+                    </select>
+
+
+                    <label for="room">Room Number</label>
+
+                    <input
+                        type="text"
+                        id="room"
+                        placeholder="Example: A-204"
+                        required
+                    >
+
+
+                    <label for="priority">Priority</label>
+
+                    <select id="priority" required>
+
+                        <option value="">Select priority</option>
+                        <option value="Low">Low</option>
+                        <option value="Medium">Medium</option>
+                        <option value="High">High</option>
+
+                    </select>
+
+
+                    <label for="issue">Describe the Issue</label>
+
+                    <textarea
+                        id="issue"
+                        rows="5"
+                        placeholder="Describe your problem..."
+                        required
+                    ></textarea>
+
+
+                    <button type="submit">
+                        Submit Complaint
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <section class="complaints-section">
+
+            <div class="section-title">
+                <h2>My Complaints</h2>
+            </div>
+
+            <div id="complaints-list">
+
+                <div class="empty-state">
+                    <p>No complaints submitted yet.</p>
+                    <span>
+                        Click "+ New Complaint" to report an issue.
+                    </span>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
